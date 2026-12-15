@@ -90,7 +90,7 @@
 
 ## Filtres 
 les UAI en double sont retirés : une seule ligne par UAI, 11 lignes enlevées
-
+drop_duplicates garde une seule ligne par UAI, et enlève 11 lignes
 ## "Les tables", qui décrit la nouvelle table
 
 ## le lien du tableur du groupe
