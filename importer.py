@@ -14,11 +14,90 @@ def remplir(tableau, nom, con):
 
 
 def importer(con):
-    # Les codes restent du texte
+    # Les codes restent du texte (sinon pandas supprimerait les zéros au début)
     annuaire = pd.read_csv("data/annuaire-rhone.csv", dtype={"code_postal": str, "code_commune": str})
     annuaire = annuaire.rename(columns={"identifiant_de_l_etablissement": "uai"})
-    # Une ligne par UAI : on garde la première ligne de chaque établissement
-    etablissements = annuaire.drop_duplicates("uai")
+    #-----
+    # NETTOYAGE DANS ETABLISSEMENTS (1 ligne par UAI dans ANNUAIRE)
+    # Une ligne par UAI : 1 553 lignes -> 1 542 lignes, soit 11 lignes enlevées).
+   
+    print("UAI avant retrait des doublons:", len(annuaire))
+
+    etablissements = annuaire.drop_duplicates("uai").copy()
+
+    print("UAI après retrait des doublons :", len(etablissements))
+    #Compte lignes en doubles et affichages
+    lignes_retirees = annuaire[annuaire.duplicated("uai")]
+    print("Lignes retirées :", len(lignes_retirees))
+    print(lignes_retirees[["uai", "nom_etablissement", "nom_commune"]])
+
+    # une colonne education_prioritaire, sans valeur vide
+    # Attendu :	1 304 "hors éducation prioritaire", 123 "REP+", 115 "REP"
+    # mask pour compter les REP, REP+ et non renseigné
+    print("\n education_prioritaire  taille avant : ")
+    print("AVANT REP/REP+/Nan :")
+    print((etablissements["appartenance_education_prioritaire"] == "REP").sum())
+    print((etablissements["appartenance_education_prioritaire"] == "REP+").sum())
+    print((etablissements["appartenance_education_prioritaire"].isna()).sum())
+
+    etablissements["education_prioritaire"] = (
+        etablissements["appartenance_education_prioritaire"]
+        .fillna("hors éducation prioritaire")
+    )
+
+    print("APRÈS etablissements :")
+    print(etablissements["education_prioritaire"].value_counts())
+
+    # une colonne statut, à partir de statut_public_prive, en minuscules et sans valeur vide
+    # Attendu : 1 080 "public", 422 "privé", 40 "non renseigné"
+    print("\n statut ")
+    print("AVANT (statut_public_prive) :")
+    print(etablissements["statut_public_prive"].value_counts(dropna=False))
+
+    etablissements["statut"] = (
+        etablissements["statut_public_prive"]
+        .str.lower()
+        .fillna("non renseigné")
+    )
+
+    print("APRÈS statut :")
+    print(etablissements["statut"].value_counts(dropna=False))
+
+    # la colonne type_etablissement, avec "École" au lieu de "Ecole" et sans valeur vide
+    # Attendu : 1 029 "École", 13 "non renseigné"
+    print("\n type_etablissement")
+    print("AVANT Ecole et Nan :")
+    print((etablissements["type_etablissement"] == "Ecole").sum())
+    print(etablissements["type_etablissement"].isna().sum())
+
+    etablissements["type_etablissement"] = (
+        etablissements["type_etablissement"]
+        .str.replace("Ecole", "École")
+        .fillna("non renseigné")
+    )
+
+    print("APRÈS 'École' et 'non renseigné' :")
+    print((etablissements["type_etablissement"] == "École").sum())
+    print((etablissements["type_etablissement"] == "non renseigné").sum())
+
+    # la colonne nom_commune, avec "Écully" au lieu de "Ecully" et un seul espace entre les mots
+    # Attendu : 269 noms différents (au lieu de 270), 16 lignes "Écully"
+    print("\n AVANT nom_commune :")
+    print("noms différents =", etablissements["nom_commune"].nunique())
+    print("lignes 'Ecully' =", (etablissements["nom_commune"] == "Ecully").sum())
+
+    etablissements["nom_commune"] = (
+        etablissements["nom_commune"]
+        .str.split()
+        .str.join(" ")
+        .str.replace("Ecully", "Écully")
+    )
+
+    print("APRÈS : noms différents =", etablissements["nom_commune"].nunique())
+    print("APRÈS : lignes 'Écully' =", (etablissements["nom_commune"] == "Écully").sum())
+    print()
+
+    #-------
     remplir(etablissements, "etablissements", con)
 
     for nom, fichier in FICHIERS.items():
