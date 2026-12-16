@@ -88,3 +88,9 @@ L'annuaire contient **1 553 lignes** pour **1 542 UAI distincts**, car 9 établi
 COLLER PDF ET GRAPHIQUE ET LES SORTIES INTERMEDIAIRES
 
 
+
+
+
+## Passation 
+
+- Récup repo : Myriam édite le 16 décembre
