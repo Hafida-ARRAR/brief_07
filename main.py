@@ -13,10 +13,12 @@ def main():
     importer(con)
     with open("requetes/vues.sql", encoding="utf-8") as f:
         con.executescript(f.read())
-    nb = con.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'").fetchone()[0]
+    nb = con.execute(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'"
+    ).fetchone()[0]
     print("vues", nb)
     con.close()
 
 
-
-main()
+if __name__ == "__main__":
+    main()
