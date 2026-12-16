@@ -71,7 +71,7 @@ L'annuaire contient **1 553 lignes** pour **1 542 UAI distincts**, car 9 établi
 
 ## Les tables
 
-### `etablissements_prioritaires`
+### Création de la table `etablissements_prioritaires`
 
 | Élément | Description |
 |---|---|
