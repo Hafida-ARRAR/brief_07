@@ -11,7 +11,9 @@ CREATE TABLE etablissements (
     code_commune TEXT,
     nom_commune TEXT,
     appartenance_education_prioritaire TEXT,
-    date_ouverture TEXT
+    date_ouverture TEXT,
+    education_prioritaire TEXT,
+    statut TEXT
 );
 
 CREATE TABLE ips_colleges (
