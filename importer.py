@@ -116,3 +116,40 @@ def importer(con):
     for nom, fichier in FICHIERS.items():
         table = pd.read_csv(fichier, dtype={"code_insee_de_la_commune": str})
         remplir(table, nom, con)
+
+   # Renvoie seuils pour tester la requête avec les 3 valeurs de seuil
+    tester_seuils(con)
+
+
+def seuils():
+    # Seuils d'IPS de l'étape 7, calculés sur les collèges REP et REP+
+    etablissements = pd.read_csv("data/annuaire-rhone.csv", dtype={"code_postal": str, "code_commune": str})
+    rep_repplus = etablissements["appartenance_education_prioritaire"].isin(["REP", "REP+"])
+    uai_rep = etablissements[rep_repplus]["identifiant_de_l_etablissement"]
+
+    ips_colleges = pd.read_csv("data/ips-colleges-rhone.csv")
+    ips_rep = ips_colleges[ips_colleges["uai"].isin(uai_rep)]["ips"]
+
+    max_ips = ips_rep.max()
+    max_plus_3 = max_ips + 3
+    q1 = ips_rep.quantile(0.25)
+    q3 = ips_rep.quantile(0.75)
+    haute = q3 + 1.5 * (q3 - q1)
+
+    return {
+        "max": round(float(max_ips), 1),
+        "haute": round(float(haute), 1),
+        "max_plus_3": round(float(max_plus_3), 1),
+    }
+
+# générer avec l'IA 
+
+def tester_seuils(con):
+    # La même requête, testée avec les 3 valeurs de seuil
+    with open("requetes/liste_colleges.sql", encoding="utf-8") as f:
+        requete = f.read()
+
+    for nom, seuil in seuils().items():
+        resultat = pd.read_sql(requete, con, params={"seuil": seuil})
+        print(f"\nseuil {nom} = {seuil} : {len(resultat)} collèges")
+        print(resultat.to_string(index=False))
