@@ -19,6 +19,7 @@ def importer(con):
         "data/annuaire-rhone.csv", dtype={"code_postal": str, "code_commune": str}
     )
     annuaire = annuaire.rename(columns={"identifiant_de_l_etablissement": "uai"})
+
     # -----
     # NETTOYAGE DANS ETABLISSEMENTS (1 ligne par UAI dans ANNUAIRE)
     # Une ligne par UAI : 1 553 lignes -> 1 542 lignes, soit 11 lignes enlevées).
@@ -155,5 +156,5 @@ def tester_seuils(con):
 
     for nom, seuil in seuils().items():
         resultat = pd.read_sql(requete, con, params={"seuil": seuil})
-        print(f"\nseuil {nom} = {seuil} : {len(resultat)} collèges")
+        print(f"\n✳️ seuil {nom} = {seuil} : {len(resultat)} collèges")
         print(resultat.to_string(index=False))
