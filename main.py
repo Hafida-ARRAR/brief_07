@@ -30,7 +30,7 @@ def main():
         {"seuil": seuils()["max_plus_3"]}
     ).fetchall()
 
-    print("collèges sous le seuil", len(lignes))
+    print("✳️ collèges sous le seuil", len(lignes))
 
     for ligne in lignes:
         print(ligne)
@@ -40,7 +40,7 @@ def main():
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'"
     ).fetchone()[0]
 
-    print("vues", nb - 1)
+    print("✳️ vues", nb)
 
     # Fermeture de la connexion
     con.close()
