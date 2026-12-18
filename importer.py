@@ -131,18 +131,22 @@ def seuils():
     ips_rep = ips_colleges[ips_colleges["uai"].isin(uai_rep)]["ips"]
 
     max_ips = ips_rep.max()
+    marge_5 = max_ips * 1.05
+    marge_10 = max_ips * 1.10
     max_plus_3 = max_ips + 3
     q1 = ips_rep.quantile(0.25)
     q3 = ips_rep.quantile(0.75)
     haute = q3 + 1.5 * (q3 - q1)
 
     return {
-        "max": round(float(max_ips), 1),
-        "haute": round(float(haute), 1),
-        "max_plus_3": round(float(max_plus_3), 1),
+        "max": max_ips,
+        "marge_5": marge_5,
+        "marge_10": marge_10,
+        "haute": haute,
+        "max_plus_3": max_plus_3
     }
 
-# générer avec l'IA 
+# généré avec l'IA 
 
 def tester_seuils(con):
     # La même requête, testée avec les 3 valeurs de seuil
