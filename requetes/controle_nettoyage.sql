@@ -1,3 +1,4 @@
+-- Responsable : prénom
 --Vérif avec la colonne statut
 SELECT statut, COUNT(*) AS nb
 FROM etablissements

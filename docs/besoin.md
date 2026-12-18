@@ -6,7 +6,7 @@ Selim, inspecteur académique, veut une liste courte de collèges du Rhône à e
 
 ## Question
 
-Quels collèges publics du Rhône, hors éducation prioritaire, ont à la rentrée 2024-2025 un IPS inférieur ou égal à l’IPS médian des collèges publics REP et REP+ (regroupés) ?
+Quels collèges publics du Rhône, hors éducation prioritaire, ont à la rentrée 2024-2025 un IPS inférieur ou égal au seuil retenu : l’IPS maximum des collèges REP et REP+ + 3 points (95,6) ?
 Les collèges privés sont examinés avec le même seuil et présentés à part.
 
 ## Données nécessaires
@@ -17,8 +17,9 @@ Les collèges privés sont examinés avec le même seuil et présentés à part.
 
 ## Indicateurs
 
-1. Nombre de collèges publics hors éducation prioritaire dont l’IPS est inférieur ou égal au seuil.
+1. Nombre de collèges publics hors éducation prioritaire dont l’IPS est inférieur ou égal au seuil (95,6). Seuils de comparaison : maximum REP/REP+ (92,6) et borne haute Q3 + 1,5 × EIQ (95,5).
 2. IPS moyen des collèges publics : éducation prioritaire (REP et REP+) et hors éducation prioritaire.
+
 
 ## Résultat attendu
 
