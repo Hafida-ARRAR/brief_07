@@ -95,35 +95,35 @@ ax.axvline(
     maximum,
     color="#E76F51",
     linestyle="--",
-    label=f"1. Maximum : {maximum}"
+    label=f"Maximum : {maximum}"
 )
 
 ax.axvline(
     marge_5,
     color="#581845",
     linestyle=":",
-    label=f"2. Marge de 5 % : {marge_5}"
+    label=f"Marge de 5 % : {marge_5}"
 )
 
 ax.axvline(
     marge_10,
     color="#495057",
     linestyle=":",
-    label=f"2. Marge de 10 % : {marge_10}"
+    label=f"Marge de 10 % : {marge_10}"
 )
 
 ax.axvline(
     borne_haute,
     color="#8E7DBE",
     linestyle="--",
-    label=f"3. Borne haute : {round(borne_haute, 1)}"
+    label=f"Borne haute : {round(borne_haute, 1)}"
 )
 
 ax.axvline(
     max_plus_3,
     color="#FFD700",
     linestyle="-",
-    label=f"4. Maximum + 3 : {max_plus_3}"
+    label=f"Maximum + 3 : {max_plus_3}"
 )
 
 
@@ -139,7 +139,7 @@ ax.set_xlim(55, 165)
 ax.legend(
     loc="upper center",
     bbox_to_anchor=(0.5, -0.15),
-    ncol=3,
+    ncol=4,
     fontsize=9
 )
 
