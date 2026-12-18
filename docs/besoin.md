@@ -6,7 +6,9 @@ Selim, inspecteur académique, veut une liste courte de collèges du Rhône à e
 
 ## Question
 
-Quels collèges publics du Rhône, hors éducation prioritaire, présentent à la rentrée 2024-2025 un IPS inférieur ou égal au seuil retenu, défini comme l'IPS maximum des collèges REP et REP+ augmenté de 3 points (95,6) ?
+Quels collèges publics du Rhône, hors éducation prioritaire, présentent à la rentrée 2024-2025 un IPS inférieur ou égal au seuil retenu ?
+
+le seuil retenu est l'IPS maximum des collèges REP et REP+ augmenté de 3 points (incertitude absolue selon les recommandation de la DEEP ) : seuil ips = 92.6 + 3 = 95.6.
 
 Les collèges privés sont examinés avec le même seuil et présentés à part.
 
